@@ -29,7 +29,7 @@ No course or department mapping to the synthetic demo is inferred.
 Reproduce the import from the repository root:
 
 ```sh
-runtime/attendance-tools/bin/python scripts/import-college-reports.py /Users/vik/Downloads \
+runtime/attendance-tools/bin/python scripts/import-college-reports.py <downloads> \
   --output runtime/college-attendance/2026-10-12 \
   --previous runtime/college-attendance/2026-09-09
 ```

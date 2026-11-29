@@ -10,7 +10,7 @@
 
 ## Isolation
 
-The rebuild runs in `/Users/vik/Agentic AI/student-success-multi-portal` as a
+The rebuild runs in `<workspace>` as a
 separate Git worktree. The unfinished Better Auth and interface changes in the
 original `main` checkout were not modified.
 

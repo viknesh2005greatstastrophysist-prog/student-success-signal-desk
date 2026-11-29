@@ -43,7 +43,7 @@ Durable handoff note so no state lives only in a chat session. Update this file 
 5. Parent-student pairing unchanged; LMS inactivity grows daily because the evidence reads the clock; attendance is "based on the college attendance report", not raw registers; the future option of the college's real course codes (rework 2b) is undecided.
 6. Vercel portals remain paused (503) by owner decision; Codex's subscription ended 14 Oct (Claude implements under a usage cap).
 
-**Pushing.** Plain `git push` fails (keychain holds `vikneshwaranmarimuthu-cmyk`; the repo belongs to `viknesh2005greatstastrophysist-prog`): `gh auth switch --user viknesh2005greatstastrophysist-prog >/dev/null && git -c credential.helper='!gh auth git-credential' push origin streamlit-college-project; gh auth switch --user vikneshwaranmarimuthu-cmyk >/dev/null`. Streamlit Cloud redeploys on every push (about two minutes).
+**Pushing.** Plain `git push` fails (keychain holds `<collaborator-account>`; the repo belongs to `viknesh2005greatstastrophysist-prog`): `gh auth switch --user <owner-account> >/dev/null && git -c credential.helper='!gh auth git-credential' push origin streamlit-college-project; gh auth switch --user <owner-account> >/dev/null`. Streamlit Cloud redeploys on every push (about two minutes).
 
 **Servers.** Local runs use 8503 (own server, stopped afterwards); 8502 belongs to another session. Local Postgres 127.0.0.1:55432 `aura_project`.
 
@@ -65,7 +65,7 @@ Full numbers and method: `docs/E2E_TEST_LOG.md`, "Rework: realistic data", subse
 
 ## Rework 2 (15 Oct): realistic generated data (worker 2 of 4)
 
-Owner decisions: `~/Personal Brain/brainstorms/2026-10-14-aura-app-rework.md`. Full before/after numbers, method and limits: `docs/E2E_TEST_LOG.md`, "Rework: realistic data".
+Owner decisions: `internal rework design notes`. Full before/after numbers, method and limits: `docs/E2E_TEST_LOG.md`, "Rework: realistic data".
 
 - Data generation `realistic-v2` applied to the LOCAL database and to hosted Neon (`aura_hosted_project_core` only; `aura_core` and `aura_identity` untouched). Additive and audited: changed rows keep their whole previous image in `record_changes`; the generation is a row in the new append-only `data_generations` table (migration 011, which also allows the case status `superseded`). No delete, no reset. Deterministic generator and CLI in the repo: `platform/services/core-api/lib/data-refresh/` and `scripts/refresh-generated-data.ts` (commands `plan`, `apply`, `policy`, `supersede`, `stats`, `candidates`, `drafts`; always pass `--exclude-email student021@aura.project.test --exclude-case d398bbc3`; `apply` refuses a repeat).
 - Results (320 students): the three courses now differ (mean 61.9, 68.2 and 70.3, SD 15.3, 13.4 and 12.3; below 40 in 7.2%, 1.5% and 0.6%); LMS inactivity right-skewed (128 students at 0 days, tail to 20+); overdue assignments mostly 0 or 1; fees 78% paid, 18% partly paid, 4% overdue; internships and placements by semester; mentor loads 112, 113 and 96 by section; risk scores spread (49 distinct values, graded) instead of 4.
@@ -79,7 +79,7 @@ Owner decisions: `~/Personal Brain/brainstorms/2026-10-14-aura-app-rework.md`. F
 
 ## Rework 1 (15 Oct): structure, speed and drop-downs (worker 1 of 4)
 
-Owner decisions: `~/Personal Brain/brainstorms/2026-10-14-aura-app-rework.md`. This worker did the information architecture, speed and drop-down fix; the Apple-style visual system (worker 3), data regeneration and the live run (worker 4) are separate.
+Owner decisions: `internal rework design notes`. This worker did the information architecture, speed and drop-down fix; the Apple-style visual system (worker 3), data regeneration and the live run (worker 4) are separate.
 
 - Step 0 (fix pass C) verified and pushed (`46f9a71`, `977526b`, `0e8c8f8`): Core tsc and eslint clean, platform tests 7/7, Core tests 180 (171 pass, 0 fail, 9 skipped opt-in), the four DB suites on the LOCAL Postgres in disposable `aura_core_test_*` schemas (all dropped), engine rebuilt and `check:engine` passes, every `verify_*.py` except `verify_local.py` and `verify_cloud.py` passes. `live_run.py` not run.
 - Commits on top: `90324c6` (engine: batched read action, `sources` refused to student and parent), `23950ca` (Streamlit: per-role pages, new IA, non-typeable pickers, batched reads, fragments, verify scripts, CI step), `383fad8` (E2E: timing script, drop-down check, walk), `ad9f43e` (engine: sign-in runs its independent checks together; `verify_ui` checks staff-only sources), then a docs commit. Pushed with the account switch below; CI result in the final message of the session.
@@ -100,8 +100,8 @@ Owner decisions: `~/Personal Brain/brainstorms/2026-10-14-aura-app-rework.md`. T
 | Vercel portals (8) | Paused by owner decision. Still 503. |
 | Local | `.venv/bin/streamlit run streamlit_app/app.py` on 127.0.0.1:8501 (Codex) / 8502 (Claude) / 8503 (rework runs). Local Postgres 127.0.0.1:55432 `aura_project`. |
 
-**Pushing.** Plain `git push` fails here (keychain holds `vikneshwaranmarimuthu-cmyk`; the repo belongs to `viknesh2005greatstastrophysist-prog`). Both accounts are signed in to `gh`, so push with:
-`gh auth switch --user viknesh2005greatstastrophysist-prog && git -c credential.helper='!gh auth git-credential' push origin streamlit-college-project && gh auth switch --user vikneshwaranmarimuthu-cmyk`.
+**Pushing.** Plain `git push` fails here (keychain holds `<collaborator-account>`; the repo belongs to `viknesh2005greatstastrophysist-prog`). Both accounts are signed in to `gh`, so push with:
+`gh auth switch --user <owner-account> && git -c credential.helper='!gh auth git-credential' push origin streamlit-college-project && gh auth switch --user <owner-account>`.
 Streamlit Cloud redeploys from the branch on every push. Codex's subscription ended 14 Oct; Claude implements under a strict usage cap (one agent at a time).
 
 ## Live agentic run, round 2 (14 Oct evening, Claude as mentor, Groq first)
